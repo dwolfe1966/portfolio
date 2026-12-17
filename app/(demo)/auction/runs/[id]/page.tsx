@@ -153,7 +153,7 @@ export default async function AuctionRunDetailPage({ params }: PageProps) {
       return (
         <Section title="Auction run">
           <div className="card">
-            <p>Auction tables are missing. Run database migrations.</p>
+            <p>The demo database is waking up. Refresh this page in a few seconds.</p>
           </div>
         </Section>
       );

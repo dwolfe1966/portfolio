@@ -169,10 +169,8 @@ export default async function DemoOutputsPage({ searchParams }: PageProps) {
           <Section title="Compatibility mode">
             <div className="card">
               <p>
-                Your database appears to be on an older schema. This page is running in compatibility mode so outputs stay viewable,
-                but you should still apply schema updates to unlock full run metadata.
+                Some run details are unavailable right now, so this page is showing a reduced view of the outputs.
               </p>
-              <pre className="code">npm run db:generate{"\n"}npm run db:migrate:deploy{"\n"}npm run db:seed</pre>
             </div>
           </Section>
         )}
@@ -302,10 +300,7 @@ export default async function DemoOutputsPage({ searchParams }: PageProps) {
   } catch (error) {
     if (isMissingDemoTableError(error)) {
       return (
-        <DemoSetupNotice
-          title="Workspace schema is out of date"
-          detail="The database schema is missing required demo tables or columns. Run migrations and seed, then reload this page."
-        />
+        <DemoSetupNotice />
       );
     }
     throw error;

@@ -338,8 +338,7 @@ export default async function AcquisitionAuditPage({
       return (
         <Section title="Acquisition audit feed">
           <div className="card">
-            <p>Audit log table is missing. Run database migrations before opening this page.</p>
-            <pre className="code">npm run db:generate{"\n"}npm run db:migrate:deploy{"\n"}npm run db:seed</pre>
+            <p>The demo database is waking up. Refresh this page in a few seconds.</p>
           </div>
         </Section>
       );

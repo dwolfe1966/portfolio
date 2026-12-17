@@ -5,18 +5,15 @@ type DemoSetupNoticeProps = {
   detail?: string;
 };
 
+// Shown to public visitors when demo data cannot be read (most often the
+// serverless database waking from idle). Setup commands live in README.md.
 export function DemoSetupNotice({
-  title = "Workspace database is not initialized",
-  detail = "Run Prisma schema setup and seed commands against your production database, then redeploy."
+  title = "Demo data is loading",
+  detail = "The demo database is waking up. Refresh this page in a few seconds."
 }: DemoSetupNoticeProps) {
   return (
     <Section eyebrow="Tools" title={title}>
       <p>{detail}</p>
-      <pre className="card" style={{ whiteSpace: "pre-wrap" }}>
-        npm run db:generate{"\n"}
-        npm run db:migrate:deploy{"\n"}
-        npm run db:seed
-      </pre>
     </Section>
   );
 }
