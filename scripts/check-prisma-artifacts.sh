@@ -11,12 +11,12 @@ if [[ -z "$(find prisma/migrations -mindepth 1 -maxdepth 1 -type d)" ]]; then
   exit 1
 fi
 
-if ! rg -q "model AcquisitionCampaign" prisma/schema.prisma; then
+if ! grep -q "model AcquisitionCampaign" prisma/schema.prisma; then
   echo "ERROR: prisma/schema.prisma is missing AcquisitionCampaign model."
   exit 1
 fi
 
-if ! rg -q "enum AcquisitionCampaignState" prisma/schema.prisma; then
+if ! grep -q "enum AcquisitionCampaignState" prisma/schema.prisma; then
   echo "ERROR: prisma/schema.prisma is missing AcquisitionCampaignState enum."
   exit 1
 fi

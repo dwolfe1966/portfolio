@@ -53,5 +53,12 @@ ALTER TABLE "AgentApprovalRequest" ADD CONSTRAINT "AgentApprovalRequest_requeste
 -- AddForeignKey
 ALTER TABLE "AgentApprovalRequest" ADD CONSTRAINT "AgentApprovalRequest_decidedByAccountUserId_fkey" FOREIGN KEY ("decidedByAccountUserId") REFERENCES "AccountUser"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
--- AddForeignKey
-ALTER TABLE "AgentApprovalRequest" ADD CONSTRAINT "AgentApprovalRequest_agentJobId_fkey" FOREIGN KEY ("agentJobId") REFERENCES "AgentJob"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+-- This folder sorts before 20260507_add_agent_job_queue, so "AgentJob" may not exist yet. That migration adds this key when it is skipped here.
+DO $$
+BEGIN
+  IF to_regclass('public."AgentApprovalRequest"') IS NOT NULL
+     AND to_regclass('public."AgentJob"') IS NOT NULL
+     AND NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'AgentApprovalRequest_agentJobId_fkey') THEN
+    ALTER TABLE "AgentApprovalRequest" ADD CONSTRAINT "AgentApprovalRequest_agentJobId_fkey" FOREIGN KEY ("agentJobId") REFERENCES "AgentJob"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+  END IF;
+END $$;

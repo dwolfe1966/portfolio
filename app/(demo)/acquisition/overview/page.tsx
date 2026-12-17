@@ -11,7 +11,7 @@ import { ACCOUNT_SESSION_COOKIE, verifyAccountSessionToken } from "@/lib/account
 import { accountOwnedImportWhere, resolveActiveDataSourceMode } from "@/lib/account-data-scope";
 import { getActiveDataSourceSelection } from "@/lib/app-data-source-selection";
 import { db } from "@/lib/db";
-import { isMissingDemoTableError } from "@/lib/demo-db-errors";
+import { isMissingDemoTableError, withDatabaseRetry } from "@/lib/demo-db-errors";
 import {
   acquisitionProviderSnapshotFacts,
   acquisitionProviderSnapshotSourceLabel
@@ -109,7 +109,7 @@ export default async function AcquisitionOverviewPage() {
   };
 
   try {
-    const [campaigns, cells, budgetActivities, auditLogs, activeSelection, providerSnapshots] = await Promise.all([
+    const [campaigns, cells, budgetActivities, auditLogs, activeSelection, providerSnapshots] = await withDatabaseRetry(() => Promise.all([
       db.acquisitionCampaign.count(),
       db.testCell.count(),
       db.budgetActivity.count(),
@@ -125,7 +125,7 @@ export default async function AcquisitionOverviewPage() {
         orderBy: { createdAt: "desc" },
         take: 25
       })
-    ]);
+    ]));
     const activeDataset = activeSelection?.mode === "imported" && activeSelection.datasetId
       ? await db.workspaceDataset.findFirst({
           where: {
@@ -271,8 +271,7 @@ export default async function AcquisitionOverviewPage() {
           </>
         ) : (
           <div className="card">
-            <p>Acquisition schema is not initialized yet.</p>
-            <pre className="code">npm run db:generate{"\n"}npm run db:migrate:deploy{"\n"}npm run db:seed</pre>
+            <p>The demo database is waking up. Refresh this page in a few seconds.</p>
           </div>
         )}
         <p className="small" style={{ marginTop: 8 }}>

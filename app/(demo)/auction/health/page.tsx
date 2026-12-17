@@ -257,7 +257,7 @@ export default async function AuctionHealthPage() {
       return (
         <Section title="Marketplace health">
           <div className="card">
-            <p>Auction tables are missing. Run database migrations.</p>
+            <p>The demo database is waking up. Refresh this page in a few seconds.</p>
           </div>
         </Section>
       );

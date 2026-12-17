@@ -35,3 +35,9 @@ ALTER TABLE "WorkspaceMembership"
   ADD CONSTRAINT "WorkspaceMembership_accountUserId_fkey"
   FOREIGN KEY ("accountUserId") REFERENCES "AccountUser"("id")
   ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- Password columns from 20260505_add_account_passwords, which sorts before this
+-- migration and cannot alter a table that does not exist yet on a fresh database.
+ALTER TABLE "AccountUser"
+  ADD COLUMN IF NOT EXISTS "passwordHash" TEXT,
+  ADD COLUMN IF NOT EXISTS "passwordSetAt" TIMESTAMP(3);

@@ -50,3 +50,13 @@ ALTER TABLE "AgentJob" ADD CONSTRAINT "AgentJob_workspaceId_fkey" FOREIGN KEY ("
 
 -- AddForeignKey
 ALTER TABLE "AgentJob" ADD CONSTRAINT "AgentJob_accountUserId_fkey" FOREIGN KEY ("accountUserId") REFERENCES "AccountUser"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- Foreign key deferred from 20260507_add_agent_approval_queue, which sorts before this migration.
+DO $$
+BEGIN
+  IF to_regclass('public."AgentApprovalRequest"') IS NOT NULL
+     AND to_regclass('public."AgentJob"') IS NOT NULL
+     AND NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'AgentApprovalRequest_agentJobId_fkey') THEN
+    ALTER TABLE "AgentApprovalRequest" ADD CONSTRAINT "AgentApprovalRequest_agentJobId_fkey" FOREIGN KEY ("agentJobId") REFERENCES "AgentJob"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+  END IF;
+END $$;

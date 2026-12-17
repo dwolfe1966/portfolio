@@ -44,8 +44,7 @@ export default async function RetentionOverviewPage() {
       <Section title="Readiness">
         {tableMissing ? (
           <div className="card">
-            <p>Retention tables are missing. Run database migrations.</p>
-            <pre className="code">npm run db:generate{"\n"}npm run db:migrate:deploy{"\n"}npm run db:seed</pre>
+            <p>The demo database is waking up. Refresh this page in a few seconds.</p>
           </div>
         ) : (
           <div className="grid grid-4">

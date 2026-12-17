@@ -29,3 +29,13 @@ ALTER TABLE "WorkspaceDataset"
   ADD CONSTRAINT "WorkspaceDataset_accountUserId_fkey"
   FOREIGN KEY ("accountUserId") REFERENCES "AccountUser"("id")
   ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- Foreign key deferred from 20260505_add_app_data_source_selections, which sorts before this migration.
+DO $$
+BEGIN
+  IF to_regclass('public."AppDataSourceSelection"') IS NOT NULL
+     AND to_regclass('public."WorkspaceDataset"') IS NOT NULL
+     AND NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'AppDataSourceSelection_datasetId_fkey') THEN
+    ALTER TABLE "AppDataSourceSelection" ADD CONSTRAINT "AppDataSourceSelection_datasetId_fkey" FOREIGN KEY ("datasetId") REFERENCES "WorkspaceDataset"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+  END IF;
+END $$;
